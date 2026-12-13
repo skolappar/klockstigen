@@ -37,8 +37,8 @@ button {
 /* ---------- startskärm ---------- */
 #startskarm { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
 .startinre { max-width: 720px; text-align: center; }
-#startkotte svg, #kottenSpel svg, #rutaKotte svg { width: 100%; height: 100%; display: block; }
-#startkotte { width: 120px; height: 120px; margin: 0 auto 8px; }
+#startkotte svg, #kottenSpel svg, #rutaKotte svg, #startkotte img, #kottenSpel img, #rutaKotte img{ width: 100%; height: 100%; display: block; }
+#startkotte { width: 84px; height: 84px; margin: 0 auto 8px; }
 h1 { font-size: 40px; margin: 4px 0 10px; letter-spacing: 0.5px; }
 .starttext { font-size: 19px; color: var(--tuschr); margin: 8px 0; }
 .starttext.liten { font-size: 16px; color: var(--dempad); }
@@ -80,7 +80,7 @@ h1 { font-size: 40px; margin: 4px 0 10px; letter-spacing: 0.5px; }
 #prickar { font-size: 14px; color: var(--dempad); letter-spacing: 2px; flex: 1; text-align: center; white-space: nowrap; overflow: hidden; }
 #ljud { min-width: 56px; min-height: 48px; font-size: 22px; }
 
-#kottenSpel { position: absolute; top: 62px; right: 14px; width: 64px; height: 64px; pointer-events: none; }
+#kottenSpel { position: absolute; top: 62px; right: 14px; width: 60px; height: 60px; pointer-events: none; }
 #fraga {
   margin: 62px 0 2px; font-size: 26px; font-weight: 700; text-align: center;
   max-width: 760px;
@@ -138,7 +138,7 @@ h1 { font-size: 40px; margin: 4px 0 10px; letter-spacing: 0.5px; }
 /* ---------- slutruta (opak, täcker HUD) ---------- */
 #ruta { position: fixed; inset: 0; background: var(--papper); z-index: 10; display: grid; place-items: center; }
 .ruteinre { text-align: center; padding: 20px; }
-#rutaKotte { width: 130px; height: 130px; margin: 0 auto 6px; }
+#rutaKotte { width: 88px; height: 88px; margin: 0 auto 6px; }
 #rutaText { font-size: 30px; font-weight: 700; margin: 6px 0; }
 #rutaSiffra { font-size: 26px; color: var(--accent-mork); margin: 6px 0 16px; }
 #igen { min-width: 120px; min-height: 72px; font-size: 30px; background: var(--accent); color: #fff; border-color: var(--accent-mork); }
@@ -155,3 +155,6 @@ h1 { font-size: 40px; margin: 4px 0 10px; letter-spacing: 0.5px; }
   #klocka { width: min(80vw, 44vh, 420px); }
   #forklaring { min-height: 52px; }
 }
+
+/* official Kotten images */
+.kotten-img{display:block;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}

@@ -26,23 +26,9 @@ function saga(text) {
 
 /* ---------- Kotten: egen SVG med fem uttryck ---------- */
 function kotten(uttryck) {
-  const mun = {
-    glad: '<path d="M38 52 Q50 64 62 52" fill="none" stroke="#4A2E19" stroke-width="4" stroke-linecap="round"/>',
-    hejar: '<ellipse cx="50" cy="55" rx="9" ry="7" fill="#4A2E19"/>',
-    tanker: '<path d="M36 54 Q50 50 64 54" fill="none" stroke="#4A2E19" stroke-width="4" stroke-linecap="round"/>',
-    forvanad: '<circle cx="50" cy="55" r="6" fill="#4A2E19"/>',
-    stjarna: '<path d="M38 52 Q50 66 62 52" fill="none" stroke="#4A2E19" stroke-width="5" stroke-linecap="round"/>'
-  }[uttryck] || '';
-  const ogon = uttryck === 'stjarna'
-    ? '<g><path d="M33 38 l3 6 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#F4B942"/><path d="M57 38 l3 6 7 1 -5 5 1 7 -6 -4 -6 4 1 -7 -5 -5 7 -1z" fill="#F4B942"/></g>'
-    : '<circle cx="35" cy="40" r="9" fill="#FFFFFF"/><circle cx="65" cy="40" r="9" fill="#FFFFFF"/>' +
-      '<circle cx="' + (uttryck === 'tanker' ? 37 : 35) + '" cy="' + (uttryck === 'forvanad' ? 42 : 40) + '" r="4.5" fill="#2B2118"/>' +
-      '<circle cx="' + (uttryck === 'tanker' ? 63 : 65) + '" cy="' + (uttryck === 'forvanad' ? 42 : 40) + '" r="4.5" fill="#2B2118"/>';
-  return '<svg viewBox="0 0 100 100" class="kotte" role="img" aria-label="Kotten">' +
-    '<path d="M50 6 L86 78 A36 14 0 0 1 14 78 Z" fill="#8C5A2B"/>' +
-    '<path d="M50 6 L60 78 L14 78 Z" fill="#A06B33"/>' +
-    '<path d="M50 14 L44 30 M50 14 L57 32 M50 26 L40 44 M50 26 L61 46 M50 40 L37 60 M50 40 L64 62" stroke="#6E4420" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
-    '<ellipse cx="50" cy="78" rx="36" ry="14" fill="#7A4A22"/>' + ogon + mun + '</svg>';
+  /* The official Kotten from skolappar.org (kotten/<mood>.svg) – never a home-drawn one. */
+  const mood = { glad: 'hej', hej: 'hej', tanker: 'granskar', tänker: 'granskar', nyfiken: 'granskar', granskar: 'granskar', lyssnar: 'vantar', vantar: 'vantar', hejar: 'godkand', godkand: 'godkand', ratt: 'godkand', firar: 'jublar', jublar: 'jublar', fel: 'forsok', forsok: 'forsok', sover: 'sover', gillar: 'gillar', stjarna: 'godkand', forvanad: 'forsok' }[uttryck] || 'hej';
+  return '<img class="kotten-img" src="kotten/' + mood + '.svg" alt="" draggable="false">';
 }
 
 /* ---------- ljud utan filer (endast mjuka blip via WebAudio vid tryck) ---------- */
@@ -112,7 +98,7 @@ function ritaBand(v, delta) {
 function visaStart() {
   S.fas = 'start';
   $('startskarm').hidden = false; $('spel').hidden = true; $('ruta').hidden = true; $('nivaVal').hidden = true; $('hud').hidden = true;
-  $('startkotte').innerHTML = kotten('hejar');
+  $('startkotte').innerHTML = kotten('glad');
 }
 function startaNiva(n) {
   S.fas = 'spel'; S.niva = n; S.idx = -1;
@@ -310,9 +296,9 @@ function koppla() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  $('startkotte').innerHTML = kotten('hejar');
+  $('startkotte').innerHTML = kotten('glad');
   $('kottenSpel').innerHTML = kotten('tanker');
-  $('rutaKotte').innerHTML = kotten('stjarna');
+  $('rutaKotte').innerHTML = kotten('firar');
   $('stjarnText').textContent = '0';
   visaStart();
   koppla();
