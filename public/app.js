@@ -182,7 +182,7 @@ function rattSvar(knapp) {
   $('kottenSpel').innerHTML = kotten('stjarna');
   let forkl = '';
   if (S.niva === 1) forkl = 'Klockan är ' + KS.tidTillText(u.tid) + '.';
-  if (S.niva === 2) forkl = 'Klockan är ' + KS.tidTillText(u.mal) + '. Timvisaren står strax efter ' + tal2(u.mal.slice(0, 2)) + '.';
+  if (S.niva === 2) forkl = 'Klockan är ' + KS.tidTillText(u.mal) + '. Timvisaren står mellan ' + tal2(u.mal.slice(0, 2)) + ' och ' + (tal2(u.mal.slice(0, 2)) % 12 + 1) + '.';
   if (S.niva === 3) forkl = 'Från ' + KS.tidTillText(u.start) + ' räknar du ' + KS.deltaTillText(u.delta) + ' minuter. Det blir ' + KS.tidTillText(u.ratt) + '.';
   const stjarna = S.prov === 0;
   if (stjarna) { S.stjarnor++; blip(880, 0.18); setTimeout(() => blip(1320, 0.22), 120); }
@@ -256,7 +256,7 @@ function nivaKlar() {
   $('kottenSpel').innerHTML = kotten('hejar');
   if (S.niva < 3) {
     const nastaNiva = S.niva + 1;
-    $('forklaring').textContent = 'Nivå ' + S.niva + ' är klar! Tryck vidare.';
+    $('forklaring').textContent = 'Nivå ' + S.niva + ' är klar!';
     window.setTimeout(() => startaNiva(nastaNiva), 1800);
   } else {
     S.fas = 'slut';

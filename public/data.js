@@ -13,7 +13,7 @@ window.KS = {
     fraga: 'Vad visar klockan?',
     ratt: 'Rätt!',
     fel1: 'Nästan. Prova igen.',
-    fel2: 'Titta. Visaren eller kortet ska hit.',
+    fel2: 'Titta. Rätt svar blinkar.',
     klar1: 'Nivå ett är klar!',
     klar2: 'Nivå två är klar!',
     klar3: 'Nivå tre är klar!',
@@ -31,7 +31,7 @@ window.KS = {
     { niva: 1, tid: '14:00', fel: ['13:00', '16:00'] },
     { niva: 1, tid: '07:30', fel: ['07:00', '08:30'] },
     { niva: 1, tid: '09:15', fel: ['03:15', '09:45'] },
-    { niva: 1, tid: '16:45', fel: ['04:45', '16:15'] },
+    { niva: 1, tid: '16:45', fel: ['17:45', '16:15'] },
     { niva: 1, tid: '12:30', fel: ['06:30', '01:30'] },
 
     /* ---------- nivå 2: ställ klockan (start = var visaren börjar, aldrig målet) ---------- */
